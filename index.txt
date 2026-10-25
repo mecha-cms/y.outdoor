@@ -7,7 +7,8 @@ images:
   - /lot/y/outdoor/index/1.png
 author: Taufik Nurrohman
 type: Markdown
-links: [https://www.styleshout.com/legacy-templates]
+links:
+  - https://www.styleshout.com/legacy-templates
 version: 3.0.0
 ...
 
