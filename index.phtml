@@ -122,7 +122,7 @@
                     <p>
                       <?php
 
-                      $author = $page->author;
+                      $author = $page->author ?? $page->user;
 
                       if (isset($state->x->user) && $author instanceof User) {
                           $author = '<a href="' . eat(first($author->links ?? []) ?? $author->link) . '" rel="author" target="_blank">' . $author . '</a>';
@@ -219,7 +219,7 @@
                           </h3>
                         <?php endif; ?>
                       </header>
-                      <?php if ($with_image && !($s = $page->excerpt) && ($ss = $page->image(120, 120, 100))): ?>
+                      <?php if (!($s = $page->excerpt) && ($ss = $page->image(120, 120, 100)) && $with_image): ?>
                         <figure>
                           <img alt="" height="120" src="<?= eat($ss); ?>" width="120">
                         </figure>

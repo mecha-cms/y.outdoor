@@ -8,7 +8,7 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && '.state' === $_['path'] && empty($_
 Hook::set('_', function ($_) use ($link, $state) {
     if ('.state' === $_['path']) {
         $banners = [0 => 'None'];
-        foreach (g(LOT . D . 'y' . D . 'outdoor' . D . 'banner', 'jpg') as $k => $v) {
+        foreach (g(dirname(__DIR__) . D . 'banner', 'jpg') as $k => $v) {
             $banners[$n = basename($k, '.jpg')] = To::title($n);
         }
         $time = new Time;
@@ -25,7 +25,7 @@ Hook::set('_', function ($_) use ($link, $state) {
             $formats[$format] = $time($format);
         }
         $lot = [];
-        foreach (Pages::from(LOT . D . 'page', x\page\x())->sort([1, 'title']) as $v) {
+        foreach (Pages::from(LOT . D . 'page', x\page\seek())->sort([1, 'title']) as $v) {
             $lot[strtr($v->link, [
                 $link->base . '/' => '/'
             ])] = $v->title;

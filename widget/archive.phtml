@@ -8,7 +8,7 @@ if (isset($state->x->archive)) {
     $sub_archive = $state->x->archive->sub ?? '/archive';
     $sub_log = $sub ?? $state->subLog ?? '/article';
     $folder = LOT . D . 'page' . rawurldecode($sub_log);
-    if ($file = exist(dirname($folder) . D . '{#,}' . basename($folder) . '.{' . ($x = x\page\x()) . '}', 1)) {
+    if ($file = exist(dirname($folder) . D . '{#,}' . basename($folder) . '.{' . ($x = x\page\seek()) . '}', 1)) {
         $deep = (new Page($file))->deep ?? 0;
     }
     foreach (g($folder, $x, $deep) as $k => $v) {

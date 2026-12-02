@@ -1078,22 +1078,9 @@ form[name=search] p {
   margin: 0;
 }
 
-[role=doc-toc] {
-  background: #fafae7;
-  border: 1px solid #eae7db;
-  color: #99997d;
-  font-size: 95%;
-  padding: 5px 10px;
-}
-[role=doc-toc] > summary::before {
-  display: none;
-}
 [role=doc-toc] [role=doc-pagelist] li::after,
 [role=doc-toc] [role=doc-pagelist] li::before {
-  border-color: #eae7db;
-}
-[role=doc-toc] [role=doc-pagelist] li:last-child::after {
-  background: #fafae7;
+  border-color: #e5e5e5;
 }
 
 form[name=user] {
