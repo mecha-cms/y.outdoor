@@ -1,3 +1,0 @@
-<FilesMatch '\.(css|jpg|js|png)$'>
-  Require all granted
-</FilesMatch>
