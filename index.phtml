@@ -91,7 +91,7 @@
                   <?php if ($site->has('parent')): ?>
                     <p>
                       <time datetime="<?= eat($page->time->format('c')); ?>">
-                        <?= $page->time($state->y->outdoor->page->time->format ?? '%F %T'); ?>
+                        <?= $page->time($state->y->outdoor->page->time->pattern ?? '%F %T'); ?>
                       </time>
                     </p>
                   <?php endif; ?>
@@ -193,8 +193,8 @@
                     <?php endif; ?>
                   </header>
                 <?php endif; ?>
-                <?php $excerpt_format = $state->y->outdoor->page->excerpt ?? 250; ?>
-                <?php $time_format = $state->y->outdoor->page->time->format ?? '%F %T'; ?>
+                <?php $excerpt_limit = $state->y->outdoor->page->excerpt ?? 250; ?>
+                <?php $time_pattern = $state->y->outdoor->page->time->pattern ?? '%F %T'; ?>
                 <?php $with_image = isset($state->x->image); ?>
                 <?php if ($pages->count): ?>
                   <?php foreach ($pages as $page): ?>
@@ -202,7 +202,7 @@
                       <header>
                         <p>
                           <time datetime="<?= eat($page->time->format('c')); ?>">
-                            <?= $page->time($time_format); ?>
+                            <?= $page->time($time_pattern); ?>
                           </time>
                         </p>
                         <?php if ($s = $page->title): ?>
@@ -225,7 +225,7 @@
                         </figure>
                       <?php endif; ?>
                       <div>
-                        <?= $s ?? '<p>' . To::description($page->description ?? $page->content, $excerpt_format) . '</p>'; ?>
+                        <?= $s ?? '<p>' . To::description($page->description ?? $page->content, $excerpt_limit) . '</p>'; ?>
                         <p role="group">
                           <a href="<?= eat($page->link); ?>#next:<?= eat($page->id); ?>">
                             <?= i('Read More'); ?>
