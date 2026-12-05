@@ -25,7 +25,7 @@ Hook::set('_', function ($_) use ($link, $state) {
             $formats[$format] = $time($format);
         }
         $lot = [];
-        foreach (Pages::from(LOT . D . 'page', x\page\seek())->sort([1, 'title']) as $v) {
+        foreach (Pages::from(LOT . D . 'page', x\page\e8s())->sort([1, 'title']) as $v) {
             $lot[strtr($v->link, [
                 $link->base . '/' => '/'
             ])] = $v->title;

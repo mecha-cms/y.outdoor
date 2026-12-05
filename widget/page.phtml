@@ -2,7 +2,7 @@
 
 $deep = 0;
 $folder = LOT . D . 'page' . rawurldecode($sub ?? $state->subLog ?? '/article');
-if ($file = exist(dirname($folder) . D . '{#,}' . basename($folder) . '.{' . ($x = x\page\seek()) . '}', 1)) {
+if ($file = exist(dirname($folder) . D . '{#,}' . basename($folder) . '.{' . ($x = x\page\e8s()) . '}', 1)) {
     $deep = (new Page($file))->deep ?? 0;
 }
 
