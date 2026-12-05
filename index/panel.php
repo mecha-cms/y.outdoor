@@ -11,8 +11,8 @@ Hook::set('_', function ($_) use ($link, $state) {
         foreach (g(dirname(__DIR__) . D . 'banner', 'jpg') as $k => $v) {
             $banners[$n = basename($k, '.jpg')] = To::title($n);
         }
+        $patterns = [];
         $time = new Time;
-        $formats = [];
         foreach ([
             '%A, %B %d, %Y',
             '%A, %d %B %Y',
@@ -21,8 +21,8 @@ Hook::set('_', function ($_) use ($link, $state) {
             '%Y/%m/%d %T',
             '%c',
             '%x',
-        ] as $format) {
-            $formats[$format] = $time($format);
+        ] as $pattern) {
+            $patterns[$pattern] = $time($pattern);
         }
         $lot = [];
         foreach (Pages::from(LOT . D . 'page', x\page\e8s())->sort([1, 'title']) as $v) {
@@ -47,14 +47,14 @@ Hook::set('_', function ($_) use ($link, $state) {
             'type' => 'item',
             'value' => $banner
         ];
-        $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['time-format'] = [
+        $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['time-pattern'] = [
             'block' => true,
-            'lot' => $formats,
-            'name' => 'state[y][outdoor][page][timeFormat]',
+            'lot' => $patterns,
+            'name' => 'state[y][outdoor][page][time][pattern]',
             'stack' => 110,
             'title' => 'Date/Time',
             'type' => 'item',
-            'value' => $state->y->outdoor->page->timeFormat ?? '%F %T'
+            'value' => $state->y->outdoor->page->time->pattern ?? '%F %T'
         ];
         $_['lot']['desk']['lot']['form']['lot'][1]['lot']['tabs']['lot']['blog']['lot']['fields']['lot']['options'] = [
             'lot' => [
