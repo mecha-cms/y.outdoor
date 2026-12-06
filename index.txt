@@ -3,8 +3,8 @@ title: Outdoor
 description: A classic fixed-width layout with an open nature theme.
 image: /lot/y/outdoor/index.png
 images:
-  - /lot/y/outdoor/index.png
-  - /lot/y/outdoor/index/1.png
+  - /lot/y/outdoor.png
+  - /lot/y/outdoor/1.png
 author: Taufik Nurrohman
 type: Markdown
 links:
