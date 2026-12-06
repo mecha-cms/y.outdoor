@@ -939,6 +939,9 @@ textarea {
     font-size: 95%;
     margin: 20px 0 0;
     padding: 5px 10px;
+    [role='status'] {
+      font-style: italic;
+    }
   }
   > header {
     h2,

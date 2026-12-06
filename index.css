@@ -863,6 +863,9 @@ textarea {
   margin: 20px 0 0;
   padding: 5px 10px;
 }
+.page > footer [role=status] {
+  font-style: italic;
+}
 .page > header h2,
 .page > header h3 {
   color: #895f30;

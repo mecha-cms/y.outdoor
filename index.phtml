@@ -122,37 +122,25 @@
                     <p>
                       <?php
 
-                      $author = $page->author ?? $page->user;
+if (isset($state->x->user) && ($o = $page->author ?? $page->user ?? 0) && $o instanceof User) {
+    $author = '<a href="' . eat(first($o->links ?? []) ?? $o->link) . '" rel="author" target="_blank">' . $o . '</a>';
+} else if ($s = $page->author) {
+    $author = $s;
+}
 
-                      if (isset($state->x->user) && $author instanceof User) {
-                          $author = '<a href="' . eat(first($author->links ?? []) ?? $author->link) . '" rel="author" target="_blank">' . $author . '</a>';
-                      }
+$time = '<time datetime="' . $page->time->format('c') . '">' . $page->time('%I:%M %p') . '</time>';
 
-                      if (!$author) {
-                          $author = '<em>' . i('Anonymous') . '</em>';
-                      }
+echo i('Posted by %s at %s', [$author ?? '<span role="status">' . i('Anonymous') . '</span>', $time]);
 
-                      $time = '<time datetime="' . eat($page->time->format('c')) . '">' . $page->time('%I:%M %p') . '</time>';
-
-                      ?>
-                      <?= i('Posted by %s at %s', [$author, $time]); ?>
-                      <?php
-
-                      if (isset($state->x->tag)) {
-
-                          echo '<br>';
-
-                          $r = [];
-
-                          if ($tags = $page->tags) {
-                              foreach ($tags->sort([1, 'title']) as $tag) {
-                                  $r[] = '<a href="' . eat($tag->link) . '" rel="tag">' . $tag->title . '</a>';
-                              }
-                          }
-
-                          echo i('Tag' . (1 === ($count = count($r)) ? "" : 's')) . ': ' . ($count ? implode(', ', $r) : '<em>' . i('Untagged') . '</em>');
-
-                      }
+if (isset($state->x->tag) && ($count = q($o = $page->tags ?? 0))) {
+    echo '<br>';
+    echo i('Tag' . (1 === $count ? "" : 's')) . ': ';
+    $r = [];
+    foreach ($o->sort([1, 'title']) as $oo) {
+        $r[] = '<a href="' . eat($oo->link) . '" rel="tag">' . $oo->title . '</a>';
+    }
+    echo implode(', ', $r);
+}
 
                       ?>
                     </p>
