@@ -6,7 +6,9 @@
     <?php if ($s = w($page->description ?? $site->description ?? "")): ?>
       <meta content="<?= $s; ?>" name="description">
     <?php endif; ?>
-    <meta content="<?= eat($page->author); ?>" name="author">
+    <?php if ($s = w($page->author ?? $page->user ?? "")): ?>
+      <meta content="<?= $s; ?>" name="author">
+    <?php endif; ?>
     <title>
       <?= w($t->reverse()); ?>
     </title>
@@ -16,24 +18,28 @@
   <body>
     <div class="body">
       <header class="header">
-        <h1>
-          <?php if ($site->is('home')): ?>
-            <a aria-current="page">
-              <?= $site->title; ?>
-            </a>
-          <?php else: ?>
-            <a href="<?= eat($link->home); ?>">
-              <?= $site->title; ?>
-            </a>
-          <?php endif; ?>
-        </h1>
-        <p>
-          <?= $site->description; ?>
-        </p>
+        <?php if ($s = $site->title): ?>
+          <h1>
+            <?php if ($site->is('home')): ?>
+              <a aria-current="page">
+                <?= $s; ?>
+              </a>
+            <?php else: ?>
+              <a href="<?= eat($link->home); ?>">
+                <?= $s; ?>
+              </a>
+            <?php endif; ?>
+          </h1>
+        <?php endif; ?>
+        <?php if ($s = $site->description): ?>
+          <p>
+            <?= $s; ?>
+          </p>
+        <?php endif; ?>
       </header>
-      <?php if ($banner = Asset::link(__DIR__ . D .  'index' . D . 'banner' . D . $state->y->outdoor->banner . '.jpg')): ?>
+      <?php if ($s = Asset::link(__DIR__ . D .  'index' . D . 'banner' . D . $state->y->outdoor->banner . '.jpg')): ?>
         <figure class="banner">
-          <img alt="<?= eat(i('Photo')); ?>" height="206" src="<?= eat($banner); ?>" width="870">
+          <img alt="<?= eat(i('Photo')); ?>" height="206" src="<?= eat($s); ?>" width="870">
         </figure>
       <?php endif; ?>
       <h2>
@@ -90,7 +96,7 @@
                 <header>
                   <?php if ($site->has('parent')): ?>
                     <p>
-                      <time datetime="<?= eat($page->time->format('c')); ?>">
+                      <time datetime="<?= eat($page->time->f('c')); ?>">
                         <?= $page->time($state->y->outdoor->page->time->pattern ?? '%F %T'); ?>
                       </time>
                     </p>
@@ -120,29 +126,7 @@
                 <?php if ($site->has('parent')): ?>
                   <footer>
                     <p>
-                      <?php
-
-if (isset($state->x->user) && ($o = $page->author ?? $page->user ?? 0) && $o instanceof User) {
-    $author = '<a href="' . eat(first($o->links ?? []) ?? $o->link) . '" rel="author" target="_blank">' . $o . '</a>';
-} else if ($s = $page->author) {
-    $author = $s;
-}
-
-$time = '<time datetime="' . $page->time->format('c') . '">' . $page->time('%I:%M %p') . '</time>';
-
-echo i('Posted by %s at %s', [$author ?? '<span role="status">' . i('Anonymous') . '</span>', $time]);
-
-if (isset($state->x->tag) && ($count = q($o = $page->tags ?? 0))) {
-    echo '<br>';
-    echo i('Tag' . (1 === $count ? "" : 's')) . ': ';
-    $r = [];
-    foreach ($o->sort([1, 'title']) as $oo) {
-        $r[] = '<a href="' . eat($oo->link) . '" rel="tag">' . $oo->title . '</a>';
-    }
-    echo implode(', ', $r);
-}
-
-                      ?>
+                      <?= self::widget('page.footer'); ?>
                     </p>
                   </footer>
                   <?php if (isset($state->x->comment)): ?>
@@ -189,7 +173,7 @@ if (isset($state->x->tag) && ($count = q($o = $page->tags ?? 0))) {
                     <article class="page" id="page:<?= eat($page->id); ?>">
                       <header>
                         <p>
-                          <time datetime="<?= eat($page->time->format('c')); ?>">
+                          <time datetime="<?= eat($page->time->f('c')); ?>">
                             <?= $page->time($time_pattern); ?>
                           </time>
                         </p>
