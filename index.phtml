@@ -129,11 +129,11 @@
                       <?= self::widget('page.footer'); ?>
                     </p>
                   </footer>
-                  <?php if (isset($state->x->comment)): ?>
-                    <?= self::comments(); ?>
-                  <?php endif; ?>
                 <?php endif; ?>
               </article>
+              <?php if (isset($state->x->comment) && $site->has('parent')): ?>
+                <?= self::comments(); ?>
+              <?php endif; ?>
             <?php else: ?>
               <article class="page">
                 <header>
@@ -255,13 +255,13 @@
             <?php endif; ?>
           <?php endif; ?>
         </main>
-        <?= self::part('aside'); ?>
+        <?= self::aside(); ?>
       </div>
       <footer class="footer">
         <div>
-          <?= self::part('aside/column-1'); ?>
-          <?= self::part('aside/column-2'); ?>
-          <?= self::part('aside/column-3'); ?>
+          <?= self::aside('column-1'); ?>
+          <?= self::aside('column-2'); ?>
+          <?= self::aside('column-3'); ?>
         </div>
         <div>
           <p>
