@@ -3,7 +3,7 @@
 use Alert, Asset, Author, Hook, Pages, State, Tag;
 use const D, LOT, TEST;
 use function _top, i;
-use function defined, extract, strpos, strtr, trim;
+use function defined, strpos, strtr, trim;
 
 $data[0] = Pages::from(LOT . D . 'page')->sort([1, 'title'])->not(function ($page) use ($state) {
     // Skip home page
@@ -70,7 +70,7 @@ function route__archive() {
     $archive = _top('archive');
     $page = _top('page');
     $state = _top('state');
-    if (!$state->has('part') || $state->is('error') || !isset($archive)) {
+    if (!$archive || !$state->has('part') || $state->is('error')) {
         return;
     }
     $f = (false === strpos($state->q('archive.name') ?? "", '-') ? "" : '%B ') . '%Y';
@@ -85,7 +85,7 @@ function route__author() {
     $author = _top('author');
     $page = _top('page');
     $state = _top('state');
-    if (!$state->has('part') || $state->is('error') || !isset($author)) {
+    if (!$author || !$state->has('part') || $state->is('error')) {
         return;
     }
     if ($q = $state->q('search.query')) {
@@ -121,7 +121,7 @@ function route__tag() {
     $page = _top('page');
     $state = _top('state');
     $tag = _top('tag');
-    if (!$state->has('part') || $state->is('error') || !isset($tag)) {
+    if (!$tag || !$state->has('part') || $state->is('error')) {
         return;
     }
     if ($q = $state->q('search.query')) {
