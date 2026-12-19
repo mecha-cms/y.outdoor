@@ -1,7 +1,7 @@
 <?php
 
 if (isset($state->x->user) && is_object($o = $page->author ?? $page->user ?? 0)) {
-    $author = '<a href="' . eat(first($o->links) ?? $o->link) . '" rel="author" target="_blank">' . $o . '</a>';
+    $author = '<a href="' . _eat($o->links?->first ?? $o->link) . '" rel="author" target="_blank">' . $o . '</a>';
 } else if ($s = $page->author) {
     $author = $s;
 }

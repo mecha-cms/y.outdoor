@@ -11,7 +11,7 @@ $sub ??= $state->subLog ?? '/article';
 
 $folder = LOT . D . 'page' . rawurldecode($sub);
 
-if (!$file = exist($folder . '.{' . ($x = x\page\x()) . '}', 1)) {
+if (!$file = _exist($folder . '.{' . ($x = x\page\x()) . '}', 1)) {
     return;
 }
 
@@ -36,7 +36,7 @@ if ($tags) {
     if (empty($list)) {
         $list = [];
         foreach ($tags as $tag) {
-            $list[] = '<a' . ($tag[0] ? ' aria-current="page"' : "") . ' href="' . eat($tag[1]) . '" rel="tag">' . $tag[2] . '</a> <span aria-label="' . eat(i('%d post' . (1 === $tag[3] ? "" : 's'), [$tag[3]])) . '" role="status">(' . $tag[3] . ')</span>';
+            $list[] = '<a' . ($tag[0] ? ' aria-current="page"' : "") . ' href="' . _eat($tag[1]) . '" rel="tag">' . $tag[2] . '</a> <span aria-label="' . _eat(i('%d post' . (1 === $tag[3] ? "" : 's'), [$tag[3]])) . '" role="status">(' . $tag[3] . ')</span>';
         }
     }
     echo self::widget('list', [
