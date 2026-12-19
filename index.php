@@ -1,52 +1,57 @@
 <?php namespace y\outdoor;
 
-$data[0] = \Pages::from(\LOT . \D . 'page')->sort([1, 'title'])->not(function ($page) use ($state) {
+use Alert, Asset, Author, Hook, Pages, State, Tag;
+use const D, LOT, TEST;
+use function _top, i;
+use function defined, extract, strpos, strtr, trim;
+
+$data[0] = Pages::from(LOT . D . 'page')->sort([1, 'title'])->not(function ($page) use ($state) {
     // Skip home page
-    return '/' . \trim($state->home ?? 'index', '/') === $page->route;
+    return '/' . trim($state->home ?? 'index', '/') === $page->route;
 });
 
-$data[1] = new \Pages; // Reserved for bread-crumb
+$data[1] = new Pages; // Reserved for bread-crumb
 
-$data[2] = new \Pages;
+$data[2] = new Pages;
 
 if (isset($state->x->feed)) {
     $data[2][] = [
         'link' => $link->base(($state->subLog ?? '/article') . '/feed.xml'),
-        'title' => \i('RSS')
+        'title' => i('RSS')
     ];
 }
 
 if (isset($state->x->sitemap)) {
     $data[2][] = [
         'link' => $link->base('/sitemap.xml'),
-        'title' => \i('Sitemap')
+        'title' => i('Sitemap')
     ];
 }
 
 if (isset($state->x->user, $user)) {
     $sub = $state->x->user->sub ?? '/user';
-    $sub_x = $state->x->user->guard->sub ?? $sub;
+    $sub_covert = $state->x->user->covert->sub ?? $sub;
     if ($user->exist) {
         $data[2][] = [
-            'link' => $link->base($sub_x . '/' . $user->name, [
+            'link' => $link->base($sub_covert . '/' . $user->name, [
                 'exit' => $user->token,
                 'kick' => $link->path
             ]),
-            'title' => \i('Exit')
+            'title' => i('Exit')
         ];
     } else {
         $data[2][] = [
-            'link' => $link->base($sub_x, [
+            'link' => $link->base($sub_covert, [
                 'kick' => $link->path
             ]),
-            'title' => \i('Enter')
+            'title' => i('Enter')
         ];
     }
 }
 
 $data[2]->sort([1, 'title']);
 
-$data[3] = \Pages::from([
+$data[3] = Pages::from([
     ['link' => 'https://facebook.com/ta.tau.taufik', 'title' => 'Facebook'],
     ['link' => 'https://github.com/taufik-nurrohman', 'title' => 'GitHub'],
     ['link' => 'https://instagram.com/ta.tau.taufik', 'title' => 'Instagram'],
@@ -55,85 +60,90 @@ $data[3] = \Pages::from([
     ['link' => 'https://twitter.com/ta_tau_taufik', 'title' => 'Twitter']
 ])->sort([1, 'title']);
 
-\lot('data', $data);
+_top('data', $data);
 
 function page__content($content) {
     if (null === $content) {
         return $content;
     }
-    \extract(\lot(), \EXTR_SKIP);
+    $state = _top('state');
     if (!$state->is('page')) {
         return $content;
     }
-    return \strtr($content, ["\f" => '<hr id="next:' . $this->id . '" role="doc-pagebreak">']);
+    return strtr($content, ["\f" => '<hr id="next:' . $this->id . '" role="doc-pagebreak">']);
 }
 
 function route__archive() {
-    \extract(\lot());
+    $page = _top('page');
+    $state = _top('state');
     if (!$state->has('part') || $state->is('error') || !isset($archive)) {
         return;
     }
-    $f = (false === \strpos($state->q('archive.name') ?? "", '-') ? "" : '%B ') . '%Y';
+    $f = (false === strpos($state->q('archive.name') ?? "", '-') ? "" : '%B ') . '%Y';
     if ($q = $state->q('search.query')) {
-        \Alert::info('Showing %s of %s published in %s and matched with query %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $archive->i($f) . '</b>', '&#x201c;' . $q . '&#x201d;']);
+        Alert::info('Showing %s of %s published in %s and matched with query %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $archive->i($f) . '</b>', '&#x201c;' . $q . '&#x201d;']);
     } else {
-        \Alert::info('Showing %s of %s published in %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $archive->i($f) . '</b>']);
+        Alert::info('Showing %s of %s published in %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $archive->i($f) . '</b>']);
     }
 }
 
 function route__author() {
-    \extract(\lot());
+    $author = _top('author');
+    $page = _top('page');
+    $state = _top('state');
     if (!$state->has('part') || $state->is('error') || !isset($author)) {
         return;
     }
     if ($q = $state->q('search.query')) {
-        \Alert::info('Showing all %s written by %s and matched with query %s.', ['posts', '<b>' . $author->title . '</b>', '&#x201c;' . $q . '&#x201d;']);
+        Alert::info('Showing all %s written by %s and matched with query %s.', ['posts', '<b>' . $author->title . '</b>', '&#x201c;' . $q . '&#x201d;']);
     } else {
         if ($q = $state->q('author.name')) {
-            if ($page instanceof \Author) {
-                \Alert::info('Showing all %s written by %s.', ['posts', '<b>' . $page->title . '</b>']);
+            if ($page instanceof Author) {
+                Alert::info('Showing all %s written by %s.', ['posts', '<b>' . $page->title . '</b>']);
             } else {
-                \Alert::info('Showing all %s of %s written by %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $author->title . '</b>']);
+                Alert::info('Showing all %s of %s written by %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $author->title . '</b>']);
             }
         } else {
             if ($page->path) {
-                \Alert::info('Showing all %s of %s.', ['authors', '<b>' . $page->title . '</b>']);
+                Alert::info('Showing all %s of %s.', ['authors', '<b>' . $page->title . '</b>']);
             } else {
-                \Alert::info('Showing all %s.', ['authors']);
+                Alert::info('Showing all %s.', ['authors']);
             }
         }
     }
 }
 
 function route__search() {
-    \extract(\lot());
+    $state = _top('state');
     if (!$state->has('part') || $state->is('error') || !($q = $state->q('search.query'))) {
         return;
     }
     if (!$state->is('archives') && !$state->is('authors') && !$state->is('tags')) {
-        \Alert::info('Showing %s matched with query %s.', ['posts', '&#x201c;' . $q . '&#x201d;']);
+        Alert::info('Showing %s matched with query %s.', ['posts', '&#x201c;' . $q . '&#x201d;']);
     }
 }
 
 function route__tag() {
-    \extract(\lot());
+    $page = _top('page');
+    $state = _top('state');
+    $tag = _top('tag');
     if (!$state->has('part') || $state->is('error') || !isset($tag)) {
         return;
     }
     if ($q = $state->q('search.query')) {
-        \Alert::info('Showing all %s tagged in %s and matched with query %s.', ['posts', '<b>' . $tag->title . '</b>', '&#x201c;' . $q . '&#x201d;']);
+        Alert::info('Showing all %s tagged in %s and matched with query %s.', ['posts', '<b>' . $tag->title . '</b>', '&#x201c;' . $q . '&#x201d;']);
     } else {
         if ($q = $state->q('tag.name')) {
-            if ($page instanceof \Tag) {
-                \Alert::info('Showing all %s tagged in %s.', ['posts', '<b>' . $page->title . '</b>']);
+            if ($page instanceof Tag) {
+                Alert::info('Showing all %s tagged in %s.', ['posts', '<b>' . $page->title . '</b>']);
             } else {
-                \Alert::info('Showing all %s of %s tagged in %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $tag->title . '</b>']);
+                Alert::info('Showing all %s of %s tagged in %s.', ['posts', '<b>' . $page->title . '</b>', '<b>' . $tag->title . '</b>']);
             }
         } else {
             if ($page->path) {
-                \Alert::info('Showing all %s of %s.', ['tags', '<b>' . $page->title . '</b>']);
+                Alert::info('Showing all %s of %s.', ['tags', '<b>' . $page->title . '</b>']);
             } else {
-                \Alert::info('Showing all %s.', ['tags']);
+                Alert::info('Showing all %s.', ['tags']);
             }
         }
     }
@@ -147,18 +157,18 @@ function y__alert($y) {
     return $y;
 }
 
-\Asset::set(__DIR__ . D . 'index' . (\defined("\\TEST") && \TEST ? '.' : '.min.') . 'css', 20);
+Asset::set(__DIR__ . D . 'index' . (defined('TEST') && TEST ? '.' : '.min.') . 'css', 20);
 
 if (isset($state->x->alert)) {
-    \Hook::set('route.archive', __NAMESPACE__ . "\\route__archive", 100.1);
-    \Hook::set('route.author', __NAMESPACE__ . "\\route__author", 100.1);
-    \Hook::set('route.search', __NAMESPACE__ . "\\route__search", 100.1);
-    \Hook::set('route.tag', __NAMESPACE__ . "\\route__tag", 100.1);
-    \Hook::set('y.alert', __NAMESPACE__ . "\\y__alert");
+    Hook::set('route.archive', route__archive(...), 100.1);
+    Hook::set('route.author', route__author(...), 100.1);
+    Hook::set('route.search', route__search(...), 100.1);
+    Hook::set('route.tag', route__tag(...), 100.1);
+    Hook::set('y.alert', y__alert(...));
 }
 
 if (isset($state->x->excerpt)) {
-    \Hook::set('page.content', __NAMESPACE__ . "\\page__content");
+    Hook::set('page.content', page__content(...));
 }
 
 $states = [
@@ -168,9 +178,9 @@ $states = [
 ];
 
 foreach ($states as $k => $v) {
-    !\State::get($k) && null !== $v && \State::set($k, $v);
+    !State::get($k) && null !== $v && State::set($k, $v);
 }
 
 if (!empty($state->y->outdoor->page->header)) {
-    \State::set('with.page-header', true); // For style(s)
+    State::set('with.page-header', true); // For style(s)
 }

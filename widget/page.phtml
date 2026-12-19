@@ -9,7 +9,7 @@ if (!$file = exist($folder . '.{' . ($x = x\page\x()) . '}', 1)) {
 $current ??= $page->link->path ?? $link->path;
 $deep ??= Page::from($file)->deep ?? 0;
 
-$pages = Pages::from($folder, $x, $deep)->sort(patch([-1, 'time'], (array) ($sort ?? [])));
+$pages = Pages::from($folder, $x, $deep)->sort(array_replace([-1, 'time'], (array) ($sort ?? [])));
 
 if ($query = array_filter((array) ($query ?? []))) {
     $pages = $pages->is(function ($v) use ($current, $query) {
