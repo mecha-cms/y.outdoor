@@ -63,17 +63,11 @@ $data[3] = Pages::from([
 _top('data', $data);
 
 function page__content($content) {
-    if (null === $content) {
-        return $content;
-    }
-    $state = _top('state');
-    if (!$state->is('page')) {
-        return $content;
-    }
-    return strtr($content, ["\f" => '<hr id="next:' . $this->id . '" role="doc-pagebreak">']);
+    return $content && _top('state')->is('page') ? strtr($content, ["\f" => '<hr id="next:' . $this->id . '" role="doc-pagebreak">']) : $content;
 }
 
 function route__archive() {
+    $archive = _top('archive');
     $page = _top('page');
     $state = _top('state');
     if (!$state->has('part') || $state->is('error') || !isset($archive)) {
