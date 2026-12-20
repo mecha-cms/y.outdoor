@@ -65,7 +65,7 @@
                   <?= $o->title; ?>
                 </a>
               <?php else: ?>
-                <a href="<?= eat(first($o->links) ?? ($o->link . (q($o->children) ? '/1' : ""))); ?>">
+                <a href="<?= eat($o->links?->first ?? ($o->link . (q($o->children) ? '/1' : ""))); ?>">
                   <?= $o->title; ?>
                 </a>
               <?php endif; ?>
@@ -115,7 +115,7 @@
                       <?= i('No %s.', 'content'); ?>
                     </p>
                   <?php endif; ?>
-                  <?php if ($s = first($page->links)): ?>
+                  <?php if ($s = $page->links?->first): ?>
                     <p role="group">
                       <a href="<?= eat($s); ?>" rel="nofollow" role="button" target="_blank">
                         <?= i('Visit Link'); ?>
@@ -179,7 +179,7 @@
                         </p>
                         <?php if ($s = $page->title): ?>
                           <h3>
-                            <?php if ($ss = first($page->links)): ?>
+                            <?php if ($ss = $page->links?->first): ?>
                               <a href="<?= eat($ss); ?>" target="_blank">
                                 &#x27a0; <?= $s; ?>
                               </a>
@@ -202,7 +202,7 @@
                           <a href="<?= eat($page->link); ?>#next:<?= eat($page->id); ?>">
                             <?= i('Read More'); ?>
                           </a>
-                          <?php if ($s = first($page->links)): ?>
+                          <?php if ($s = $page->links?->first): ?>
                             <a href="<?= eat($s); ?>" rel="nofollow" target="_blank">
                               <?= i('Visit Link'); ?>
                             </a>
