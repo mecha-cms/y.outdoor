@@ -6,14 +6,13 @@ if (!$file = _exist($folder . '.{' . ($x = x\page\x()) . '}', 1)) {
     return;
 }
 
-$current ??= $page->link->path ?? $link->path;
 $deep ??= Page::from($file)->deep ?? 0;
 
 $pages = Pages::from($folder, $x, $deep)->sort(array_replace([-1, 'time'], (array) ($sort ?? [])));
 
 if ($query = array_filter((array) ($query ?? []))) {
-    $pages = $pages->is(function ($v) use ($current, $query) {
-        if ($current === (string) $v->link) {
+    $pages = $pages->is(function ($v) use ($query) {
+        if ($v->is('current')) {
             return false;
         }
         $name = '-' . $v->name . '-';
@@ -36,7 +35,7 @@ if ($pages->count) {
     if (empty($list)) {
         $list = [];
         foreach ($pages as $page) {
-            $list[] = '<a' . ($current === ($k = $page->link->path) ? ' aria-current="page"' : "") . ' href="' . _eat($k) . '">' . $page->title . '</a>';
+            $list[] = '<a' . ($page->is('current') ? ' aria-current="page"' : "") . ' href="' . _eat($page->link) . '">' . $page->title . '</a>';
         }
     }
     echo self::widget('list', [

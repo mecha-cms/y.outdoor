@@ -5,7 +5,6 @@ if (!isset($state->x->tag)) {
     return;
 }
 
-$current ??= _top('tag')->name ?? "";
 $deep ??= 0;
 $sub ??= $state->subLog ?? '/article';
 
@@ -28,7 +27,7 @@ foreach (Pages::from($folder, $x, $deep) as $v) {
 
 foreach (array_count_values($r) as $k => $v) {
     $t = new Tag($k, ['parent' => $file ?: null]);
-    $tags[w($t->title . '&' . $t->name)] = [$current === $t->name, $t->link, $t->title, $v];
+    $tags[w($t->title . '&' . $t->name)] = [$t->is('current'), $t->link, $t->title, $v];
 }
 
 if ($tags) {

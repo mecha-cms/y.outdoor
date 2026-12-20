@@ -9,6 +9,9 @@
     <?php if ($s = w($page->author ?? $page->user ?? "")): ?>
       <meta content="<?= $s; ?>" name="author">
     <?php endif; ?>
+    <?php if (!$page->is('home') && $page->is('archive')): ?>
+      <meta content="noindex" name="robots">
+    <?php endif; ?>
     <title>
       <?= w($t->reverse()); ?>
     </title>
