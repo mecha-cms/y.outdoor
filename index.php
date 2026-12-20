@@ -1,10 +1,10 @@
 <?php
 
 namespace y\outdoor {
-    use Alert, Asset, Author, Hook, Pages, State, Tag;
+    use Asset, Pages, State;
     use const D, LOT, TEST;
     use function _top, i;
-    use function defined, strpos, strtr, trim;
+    use function defined, trim;
     $data[0] = Pages::from(LOT . D . 'page')->sort([1, 'title'])->not(function ($page) use ($state) {
         // Skip home page
         return '/' . trim($state->home ?? 'index', '/') === $page->route;
@@ -68,10 +68,9 @@ namespace y\outdoor {
 }
 
 namespace y\outdoor\hook {
-    use Alert, Asset, Author, Hook, Pages, State, Tag;
-    use const D, LOT, TEST;
-    use function _top, i;
-    use function defined, strpos, strtr, trim;
+    use Alert, Author, Hook, Tag;
+    use function _top;
+    use function strpos, strtr;
     function page__content($content) {
         return $content && _top('state')->is('page') ? strtr($content, ["\f" => '<hr id="next:' . $this->id . '" role="doc-pagebreak">']) : $content;
     }
