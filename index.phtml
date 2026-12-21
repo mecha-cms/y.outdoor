@@ -15,8 +15,10 @@
     <title>
       <?= w($t->reverse()); ?>
     </title>
-    <link href="<?= eat($link->base('/favicon.ico')); ?>" rel="icon">
-    <link href="<?= eat($link->current(false, false)); ?>" rel="canonical">
+    <link href="<?= eat($link->to('/favicon.ico')); ?>" rel="icon">
+    <?php if ($page->exist): ?>
+      <link href="<?= eat($page->link); ?>" rel="canonical">
+    <?php endif; ?>
   </head>
   <body>
     <div class="body">
